@@ -1,8 +1,0 @@
-import { Cpu, Gamepad2, HardDrive, MemoryStick, ShieldCheck } from 'lucide-react';
-import type { SystemInfo } from '../types';
-import { gb } from '../lib/utils';
-import { StatCard } from './StatCard';
-import { StatusPill } from './StatusPill';
-export function SystemInfoPanel({ info, status }: { info: SystemInfo; status: string }) {
-  return <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4"><StatCard label="CPU" value={info.cpuModel} detail={`${info.cpuCores} logical cores${info.intelHybrid ? ' · hybrid CPU detected' : ''}`} icon={<Cpu />} /><StatCard label="GPU" value={info.gpuModel} detail={info.nvidiaDetected ? 'NVIDIA detected' : 'Read-only detection'} icon={<Gamepad2 />} /><StatCard label="Memory" value={`${gb(info.ramUsedGb)} / ${gb(info.ramTotalGb)}`} detail={`${gb(info.ramAvailableGb)} available · standby/cache ${info.standbyCacheGb ? gb(info.standbyCacheGb) : 'unknown'}`} icon={<MemoryStick />} /><StatCard label="Gaming readiness" value={<StatusPill status={status} />} detail={`${info.powerPlan} · Game Mode ${info.gameMode} · HAGS ${info.hags}`} icon={<ShieldCheck />} /><StatCard label="Windows" value={info.windowsVersion} detail={`Admin: ${info.admin ? 'Yes' : 'No'} · ${info.batteryMode}`} icon={<ShieldCheck />} /><StatCard label="Storage" value={gb(info.diskFreeGb)} detail={`Pagefile: ${info.pagefile}`} icon={<HardDrive />} /><StatCard label="Timer" value={info.timerResolution} detail="Read-only status; no forced timer tweaking in MVP." /><StatCard label="Startup load" value={`${info.startupCount} entries`} detail="Review entries manually before disabling anything." /></div>;
-}
